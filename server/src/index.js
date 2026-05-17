@@ -48,9 +48,16 @@ initSocket(io)
 
 const PORT = Number(process.env.PORT) || 5000
 
-connectDB().then(() => {
-  httpServer.listen(PORT, () => logger.info(`🚀 Server on http://localhost:${PORT}`))
-})
+connectDB()
+  .then(() => {
+    httpServer.listen(PORT, () => {
+      logger.info(`🚀 Server on port ${PORT}`)
+    })
+  })
+  .catch((err) => {
+    console.error('Database connection failed:', err)
+    process.exit(1)
+  })
 
 // ── Graceful shutdown ────────────────────
 const shutdown = async (signal) => {
@@ -61,3 +68,11 @@ const shutdown = async (signal) => {
 }
 process.on('SIGTERM', () => shutdown('SIGTERM'))
 process.on('SIGINT',  () => shutdown('SIGINT'))
+
+process.on('uncaughtException', (err) => {
+  console.error('Uncaught Exception:', err)
+})
+
+process.on('unhandledRejection', (err) => {
+  console.error('Unhandled Rejection:', err)
+})
