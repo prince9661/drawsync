@@ -1,5 +1,5 @@
 import jwt from 'jsonwebtoken'
-import { ApiError } from '../utils/apiResponse.js'
+import { ApiError } from '../utils/ApiResponse.js'
 import User from '../models/User.js'
 
 /** Express middleware — verifies Bearer JWT */

@@ -2,7 +2,7 @@ import { Router } from 'express'
 import Room from '../models/Room.js'
 import Stroke from '../models/Stroke.js'
 import { generateRoomId } from '../utils/generateRoomId.js'
-import { ApiResponse, ApiError } from '../utils/apiResponse.js'
+import { ApiResponse, ApiError } from '../utils/ApiResponse.js'
 import { verifyJWT } from '../middleware/authMiddleware.js'
 
 const router = Router()

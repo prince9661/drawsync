@@ -1,4 +1,4 @@
-import { ApiError } from '../utils/apiResponse.js'
+import { ApiError } from '../utils/ApiResponse.js'
 import logger from '../utils/logger.js'
 
 // eslint-disable-next-line no-unused-vars

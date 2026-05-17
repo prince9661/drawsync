@@ -1,7 +1,7 @@
 import { Router } from 'express'
 import User from '../models/User.js'
 import { generateToken } from '../utils/generateToken.js'
-import { ApiResponse, ApiError } from '../utils/apiResponse.js'
+import { ApiResponse, ApiError } from '../utils/ApiResponse.js'
 import { verifyJWT } from '../middleware/authMiddleware.js'
 
 const router = Router()
